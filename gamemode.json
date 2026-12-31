@@ -15,10 +15,16 @@
   "Parameters": {
       "Bool": [
           {
-          "Name": "TestParam",
-          "DisplayName": "Тестовый параметр",
-          "Default": true,
+          "Name": "InfinityWeapon",
+          "DisplayName": "Бесконечное оружие",
+          "Default": false,
           "Order": 1
+          },
+          {
+          "Name": "PlayerBlocks",
+          "DisplayName": "Разрешить строить",
+          "Default": false,
+          "Order": 2
           }
       ]
     }
