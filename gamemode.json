@@ -2,8 +2,24 @@
   "ApiVersion": 2,
   "Name": "<color=green>ZOMBIE SURVIVAL</color>",
   "Description": "Зомби-боты идут к вам. Режим от Рядового СССР",
-  "StartClientVersion": 733,
+  "StartClientVersion": 806,
   "MapFilter": {
     "IsBlank": false
-  }
+  },
+  "MapLists": [
+      {
+      "MapListId": 30459,
+      "Name": "Оф. карта режима"
+      }
+  ],
+  "Parameters": {
+      "Bool": [
+          {
+          "Name": "TestParam",
+          "DisplayName": "Тестовый параметр",
+          "Default": true,
+          "Order": 1
+          }
+      ]
+    }
 }
