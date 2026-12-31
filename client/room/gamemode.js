@@ -3,7 +3,7 @@ import * as room from 'pixel_combats/room';
 
 const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui } = room;
 const SPAWN_TAG = 'zombie-spawn';
-const MAX_BOTS = 20;
+const MAX_BOTS = 40;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
@@ -20,13 +20,13 @@ const supported = typeof Room.IsHost === 'boolean' &&
 
 if (Room.IsHost !== false) {
     Inventory.GetContext().MainInfinity.Value = true;
-    Teams.Add('Survivors', 'Выжившие', new Color(0, 0.5, 1, 1));
+    Teams.Add('Survivors', 'УЧАСТНИКИ', new Color(0, 0, 0, 0));
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team) player.Spawns.Spawn(); });
 
-if (!supported) show('Для волн зомби нужна версия 1.806 или новее');
+if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
 else startWaves();
 
 function startWaves() {
@@ -37,7 +37,7 @@ function startWaves() {
     const zombie = Bots.CreateBehaviorData(BotBehavior.Zombie);
     const knife = Bots.CreateBehaviorData(BotBehavior.ZombieKnife);
     if (zombie.Team === undefined || knife.Team === undefined) {
-        return show('Для волн зомби нужна версия 1.806 или новее');
+        return show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
     }
     zombie.Team = knife.Team = 'Zombies';
     let points = [];
@@ -78,7 +78,7 @@ function startWaves() {
         if (ids.length === 0) return;
         // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
-        show('Волна ' + number + ': ' + ids.length + ' зомби');
+        show('ВОЛНА ' + number + ': ' + ids.length + ' ЗОМБИ');
     }
     function startFirst() {
         if (Room.IsHost === true && points.length && !state.Value) spawnWave();
@@ -87,7 +87,7 @@ function startWaves() {
         if (Room.IsHost !== true) return;
         if (!points.length) readMap();
         if (!points.length) {
-            if (reportMissing) show('На карте нет зон zombie-spawn');
+            if (reportMissing) show('На карте нет зон спавна зомби!');
             return;
         }
         if (!state.Value) {
