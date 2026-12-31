@@ -64,7 +64,7 @@ function startWaves() {
             return;
         }
         const number = waveState().number + 1;
-        const count = Math.min(2 + number * 2, MAX_BOTS, Bots.MaxBehaviorBots, points.length);
+        const count = Math.min(2 + number * 2, MAX_BOTS, 40, points.length); //Bots.MaxBehaviorBots
         const ids = [];
         for (let i = 0; i < count; i++) {
             const bot = Bots.CreateHuman({ Position: points[i] });
@@ -78,7 +78,7 @@ function startWaves() {
         if (ids.length === 0) return;
         // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
-        show('ВОЛНА ' + number + ': ' + ids.length + ' ЗОМБИ');
+        show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
     }
     function startFirst() {
         if (Room.IsHost === true && points.length && !state.Value) spawnWave();
@@ -87,7 +87,7 @@ function startWaves() {
         if (Room.IsHost !== true) return;
         if (!points.length) readMap();
         if (!points.length) {
-            if (reportMissing) show('На карте нет зон спавна зомби!');
+            if (reportMissing) show('КАРТА НЕ ПОДХОДИТ!');
             return;
         }
         if (!state.Value) {
