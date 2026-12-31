@@ -1,7 +1,7 @@
 {
   "ApiVersion": 2,
-  "Name": "Пример: волны зомби",
-  "Description": "Отбивайтесь от всё более многочисленных волн зомби.",
+  "Name": "<color=green>ZOMBIE SURVIVAL</color>",
+  "Description": "Зомби-боты идут к вам. Режим от Рядового СССР",
   "StartClientVersion": 733,
   "MapFilter": {
     "IsBlank": false
