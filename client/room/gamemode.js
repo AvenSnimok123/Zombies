@@ -1,9 +1,9 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui } = room;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode } = room;
 const SPAWN_TAG = 'zombie-spawn';
-const MAX_BOTS = 40;
+const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
@@ -19,7 +19,12 @@ const supported = typeof Room.IsHost === 'boolean' &&
     BotBehavior.Zombie !== undefined && BotBehavior.ZombieKnife !== undefined;
 
 if (Room.IsHost !== false) {
-    Inventory.GetContext().MainInfinity.Value = true;
+    const inf = GameMode.Parameters.GetBool("InfinityWeapon");
+    Inventory.GetContext().MainInfinity.Value = inf;
+    Inventory.GetContext().SecondaryInfinity.Value = inf;
+    Inventory.GetContext().ExplosiveInfinity.Value = inf;
+    Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
+    Damage.GetContext().FriendlyFire.Value = true
     Teams.Add('Survivors', 'УЧАСТНИКИ', new Color(0, 0, 0, 0));
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
 }
