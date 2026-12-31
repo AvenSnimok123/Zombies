@@ -23,12 +23,12 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().MainInfinity.Value = inf;
     Inventory.GetContext().SecondaryInfinity.Value = inf;
     Inventory.GetContext().ExplosiveInfinity.Value = inf;
-    Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Damage.GetContext().FriendlyFire.Value = true
     Teams.Add('Survivors', 'УЧАСТНИКИ', new Color(0, 0, 0, 0));
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
     const teamblocks = Teams.Get('Survivors');
-    teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Neutral;
+    teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
+    Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team) player.Spawns.Spawn(); });
