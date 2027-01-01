@@ -44,15 +44,6 @@ if (Room.IsHost !== false) {
     zspawnview.Area = AreaService.Get('21');
     zspawnview.Tags = ['zombie-spawn'];
     zspawnview.Enable = GameMode.Parameters.GetBool("AreaView");
-    // устаревший удалённый параметр режима обороны, удалю в будущем
-    /* if (GameMode.Parameters.GetBool("OboronaMode")) {
-        Inventory.GetContext().Build = false;
-        Inventory.GetContext().Secondary = false;
-        Inventory.GetContext().Main = false;
-        Inventory.GetContext().Explosive = false;
-        Inventory.GetContext().Melee = true;
-        BreackGraph.OnlyPlayerBlocksDmg = false;
-       
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
