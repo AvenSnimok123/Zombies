@@ -52,7 +52,7 @@ if (Room.IsHost !== false) {
         Inventory.GetContext().Explosive = false;
         Inventory.GetContext().Melee = true;
         BreackGraph.OnlyPlayerBlocksDmg = false;
-        } */
+       
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
@@ -62,19 +62,6 @@ Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
 else startWaves();
-
-/* function startVote() {
-	const variants = [
-		new vote_types.SameVariant(),                 // то же, что сейчас
-		new vote_types.OnlyUniqueVariants(true, false) // без повторов карт
-	];
-	if (MapRotation) variants.push(new vote_types.FromOfficialMapLists(3));
-	NewGameVote.Start(variants, VoteTime);
-}
-    NewGameVote.OnResult.Add(function (vote) {
-	if (vote.Result === null) return; // победил «пропустить»
-	NewGame.RestartGame(vote.Result);
-}); */
 
 function restartMap() {
         NewGame.RestartGame(new vote_types.SameVariant());
@@ -135,12 +122,6 @@ function startWaves() {
         show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
         if (GameMode.Parameters.GetBool("Always20")) {
             show('НОВАЯ ВОЛНА! 20 ЗОМБИ');
-            }
-        if (number >= 21) {
-            if (GameMode.Parameters.GetBool("Always20") === false) {
-                number = 1;
-                restartMap();
-                }
             }
     }
     function startFirst() {
