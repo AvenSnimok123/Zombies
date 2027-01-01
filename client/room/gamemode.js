@@ -35,8 +35,9 @@ if (Room.IsHost !== false) {
     teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
     Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
-    const zspawnview = AreaViewService.GetContext().Get('DefView');
+    const zspawnview = AreaViewService.GetContext().Get('RedTarget');
     zspawnview.Color = new Color(0, 0, 1);
+    zspawnview.Area = AreaService.Get('21');
     zspawnview.Tags = ['zombie-spawn'];
     zspawnview.Enable = true;
     if (GameMode.Parameters.GetBool("OboronaMode")) {
