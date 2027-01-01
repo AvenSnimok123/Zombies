@@ -7,7 +7,7 @@ const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
-Room.PopupsEnable = true;
+room.PopupsEnable = true;
 
 function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
@@ -40,7 +40,7 @@ if (Room.IsHost !== false) {
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
     player.Spawns.Spawn();
-    player.PopUp("Test");
+    player.PopUp('Добро пожаловать\nРежим в разработке');
     });
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
