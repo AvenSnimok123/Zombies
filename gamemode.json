@@ -7,7 +7,7 @@
   "MapLists": [
       {
       "MapListId": 30459,
-      "Name": "Спец. карты ZS"
+      "Name": "Оф. карты для режима"
       }
   ],
   "Parameters": {
@@ -44,14 +44,14 @@
           },
           {
           "Name": "FriendlyFire",
-          "DisplayName": "Разрешить урон друг другу",
+          "DisplayName": "Огонь по своим (Friendly Fire)",
           "Default": true,
           "Order": 6
           },
           {
           "Name": "RespawnShield",
-          "DisplayName": "(InDev) Неуязвимость 3 сек при респавне",
-          "Default": false,
+          "DisplayName": "Щит при появлении",
+          "Default": true,
           "Order": 7
           },
           {
