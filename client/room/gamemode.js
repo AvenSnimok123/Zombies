@@ -14,7 +14,7 @@ function show(text) {
 }
 
 room.PopUpsEnable = true;
-room.PopUp(text: "Test");
+room.PopUp(text: "Test"): void;
 
 const supported = typeof Room.IsHost === 'boolean' &&
     typeof Bots.CreateBehaviorData === 'function' && typeof Bots.SetBehavior === 'function' &&
