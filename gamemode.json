@@ -59,7 +59,7 @@
           "DisplayName": "(InDev) Смена карт каждые 20 волн",
           "Default": false,
           "Order": 8
-          }
+          },
           {
           "Name": "AreaView",
           "DisplayName": "Подсветить спавны зомби",
