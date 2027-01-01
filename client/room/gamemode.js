@@ -1,7 +1,7 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet } = room;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, PopUp } = room;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
@@ -12,6 +12,9 @@ function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
     if (Room.IsHost !== false && hint.Value !== text) hint.Value = text;
 }
+
+Room.PopupsEnable = true;
+Room.PopUp(text: "Test");
 
 const supported = typeof Room.IsHost === 'boolean' &&
     typeof Bots.CreateBehaviorData === 'function' && typeof Bots.SetBehavior === 'function' &&
