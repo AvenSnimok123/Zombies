@@ -56,8 +56,8 @@
           },
           {
           "Name": "MapRotation20Waves",
-          "DisplayName": "(InDev) Смена карт каждые 20 волн",
-          "Default": false,
+          "DisplayName": "Смена карт каждые 20 волн",
+          "Default": true,
           "Order": 8
           },
           {
