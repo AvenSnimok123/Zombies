@@ -1,12 +1,15 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
+import * as vote_types from 'pixel_combats/types/new_game_vote';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, AreaService, AreaViewService } = room;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, AreaService, AreaViewService, NewGame, NewGameVote } = room;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
+const VOTE_TIME = 15;
 const hint = Ui.GetContext().Hint;
+const rotation = GameMode.Parameters.GetBool("MapRotation20Waves");
 
 function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
@@ -59,6 +62,19 @@ Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
 else startWaves();
+
+function startVote() {
+	const variants = [
+		new vote_types.SameVariant(),                 // то же, что сейчас
+		new vote_types.OnlyUniqueVariants(true, false) // без повторов карт
+	];
+	if (MapRotation) variants.push(new vote_types.FromOfficialMapLists(3));
+	NewGameVote.Start(variants, VoteTime);
+}
+    NewGameVote.OnResult.Add(function (vote) {
+	if (vote.Result === null) return; // победил «пропустить»
+	NewGame.RestartGame(vote.Result);
+});
 
 function startWaves() {
     const timers = Timers.GetContext();
@@ -125,6 +141,7 @@ function startWaves() {
         if (!points.length) readMap();
         if (!points.length) {
             if (reportMissing) show('КАРТА НЕ ПОДХОДИТ!');
+            startVote();
             return;
         }
         if (!state.Value) {
