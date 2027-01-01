@@ -1,6 +1,6 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
-Room.PopupsEnable = true;
+room.PopupsEnable = true;
 
 const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, PopUp } = room;
 const SPAWN_TAG = 'zombie-spawn';
