@@ -1,7 +1,7 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet} = room;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, AreaViewService } = room;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
@@ -25,7 +25,7 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().ExplosiveInfinity.Value = inf;
     Inventory.GetContext().Build.Value = false;
     Inventory.GetContext().BuildInfinity.Value = false;
-    Damage.GetContext().FriendlyFire.Value = true
+    Damage.GetContext().FriendlyFire.Value = GameMode.Parameters.GetBool("FriendlyFire");
     Spawns.GetContext().RespawnTime.Value = 1;
     BreackGraph.PlayerBlockBoost = GameMode.Parameters.GetBool("StrongBlocks");
     BreackGraph.OnlyPlayerBlocksDmg = GameMode.Parameters.GetBool("StrongMapBlocks");
@@ -35,6 +35,19 @@ if (Room.IsHost !== false) {
     teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
     Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
+    const zspawnview = AreaViewService.GetContext().Get('DefView');
+    zspawnview.Color = new Color(0, 0, 1);
+    zspawnview.Tags = ['zombie-spawn'];
+    zspawnview.Enable = true;
+    if (GameMode.Parameters.GetBool("OboronaMode")) {
+        // режим обороны, только нож, блоки карты ослаблены
+        Inventory.GetContenxt().Build = false;
+        Inventory.GetContext().Secondary = false;
+        Inventory.GetContext().Main = false;
+        Inventory.GetContext().Explosive = false;
+        Inventory.GetContext().Melee = true;
+        BreackGraph.OnlyPlayerBlocksDmg = false;
+        }
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
