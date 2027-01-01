@@ -55,12 +55,6 @@
           "Order": 7
           },
           {
-          "Name": "MapRotation20Waves",
-          "DisplayName": "Смена карт каждые 20 волн",
-          "Default": true,
-          "Order": 8
-          },
-          {
           "Name": "AreaView",
           "DisplayName": "Подсветить спавны зомби",
           "Default": true,
