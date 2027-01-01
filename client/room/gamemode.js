@@ -98,6 +98,9 @@ function startWaves() {
         // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
         show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
+        if (GameMode.Parameters.GetBool("Always20")) {
+            show('ВЕЧНАЯ ВОЛНА! ВСЕГДА 20 ЗОМБИ');
+            }
     }
     function startFirst() {
         if (Room.IsHost === true && points.length && !state.Value) spawnWave();
