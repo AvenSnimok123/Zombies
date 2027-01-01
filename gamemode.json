@@ -26,15 +26,27 @@
           },
           {
           "Name": "StrongBlocks",
-          "DisplayName": "(InDev) Усилить блоки игрока",
-          "Default": false,
+          "DisplayName": Усилить блоки игрока",
+          "Default": true,
           "Order": 3
           },
           {
           "Name": "StrongMapBlocks",
-          "DisplayName": "(InDev) Блоки карты непробиваемы",
+          "DisplayName": Блоки карты непробиваемы",
           "Default": false,
           "Order": 4
+          },
+          {
+          "Name": "WaveCount",
+          "DisplayName": "(InDev) Считать волны зомби",
+          "Default": true,
+          "Order": 5
+          },
+          {
+          "Name": "Always20",
+          "DisplayName": "(InDev) Сразу 20 зомби",
+          "Default": false,
+          "Order": 6
           }
       ]
     }
