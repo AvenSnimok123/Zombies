@@ -49,22 +49,16 @@
           "Order": 6
           },
           {
-          "Name": "OboronaMode",
-          "DisplayName": "Режим обороны (только нож)",
+          "Name": "RespawnShield",
+          "DisplayName": "(InDev) Неуязвимость 3 сек при респавне",
           "Default": false,
           "Order": 7
           },
           {
-          "Name": "RespawnShield",
-          "DisplayName": "(InDev) Неуязвимость 3 сек при респавне",
-          "Default": false,
-          "Order": 8
-          },
-          {
           "Name": "MapRotation20Waves",
           "DisplayName": "(InDev) Смена карт каждые 20 волн",
-          "Default": true,
-          "Order": 9
+          "Default": false,
+          "Order": 8
           }
       ]
     }
