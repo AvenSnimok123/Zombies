@@ -2,18 +2,31 @@ import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
 import * as vote_types from 'pixel_combats/types/new_game_vote';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, AreaService, AreaViewService, NewGame, NewGameVote } = room;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, AreaService, AreaViewService, NewGame, NewGameVote, Timers } = room;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const VOTE_TIME = 15;
 const hint = Ui.GetContext().Hint;
-const rotation = GameMode.Parameters.GetBool("MapRotation20Waves");
+//const rotation = GameMode.Parameters.GetBool("MapRotation20Waves");
 
 function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
     if (Room.IsHost !== false && hint.Value !== text) hint.Value = text;
+}
+
+const IMMORTALITY_TIMER = 'immortality';
+
+if (GameMode.Parameters.GetBool("RespawnShield")) {
+    Spawns.OnSpawn.Add(function (player) {
+	player.Properties.Immortality.Value = true;
+	Timers.GetContext(player).Get(IMMORTALITY_TIMER).Restart(3);
+    });
+    Timers.OnPlayerTimer.Add(function (timer) {
+	if (timer.Id !== IMMORTALITY_TIMER) return;
+	timer.Player.Properties.Immortality.Value = false;
+     });
 }
 
 const supported = typeof Room.IsHost === 'boolean' &&
