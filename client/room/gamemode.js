@@ -35,15 +35,14 @@ if (Room.IsHost !== false) {
     teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
     Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
-    // попытался сделать подсветку спавна зомби
+    // подсветка спавнов зомби
     const zspawnview = AreaViewService.GetContext().Get('RedTarget');
-    zspawnview.Color = new Color(0, 0, 1);
+    zspawnview.Color = new Color(0, 1, 0);
     zspawnview.Area = AreaService.Get('21');
     zspawnview.Tags = ['zombie-spawn'];
     zspawnview.Enable = true;
-    // устаревший удалённый параметр режима обороны
+    // устаревший удалённый параметр режима обороны, удалю в будущем
     /* if (GameMode.Parameters.GetBool("OboronaMode")) {
-        // режим обороны, только нож, блоки карты ослаблены
         Inventory.GetContext().Build = false;
         Inventory.GetContext().Secondary = false;
         Inventory.GetContext().Main = false;
