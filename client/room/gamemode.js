@@ -80,7 +80,7 @@ function startWaves() {
             return;
         }
         if (GameMode.Parameters.GetBool("Always20")) {
-            const number = 20;
+            const number = 10;
             } else {
             const number = waveState().number + 1;
             }
