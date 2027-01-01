@@ -3,9 +3,7 @@
   "Name": "<color=green>ZOMBIE SURVIVAL</color>",
   "Description": "Зомби-боты идут к вам. Режим от Рядового СССР",
   "StartClientVersion": 806,
-  "MapFilter": {
-    "IsBlank": true
-  },
+  "MapFilter": {},
   "MapLists": [
       {
       "MapListId": 30459,
@@ -28,13 +26,13 @@
           },
           {
           "Name": "StrongBlocks",
-          "DisplayName": "Усилить блоки игрока",
+          "DisplayName": "(InDev) Усилить блоки игрока",
           "Default": false,
           "Order": 3
           },
           {
           "Name": "StrongMapBlocks",
-          "DisplayName": "Блоки карты непробиваемы",
+          "DisplayName": "(InDev) Блоки карты непробиваемы",
           "Default": false,
           "Order": 4
           }
