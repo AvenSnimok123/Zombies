@@ -79,10 +79,9 @@ function startWaves() {
             if (Bots.Alive.length === 0 && !next.IsStarted) next.Restart(PAUSE);
             return;
         }
+        let number = waveState().number + 1;
         if (GameMode.Parameters.GetBool("Always20")) {
-            const number = 10;
-            } else {
-            const number = waveState().number + 1;
+            number = 20;
             }
         const count = Math.min(2 + number * 2, MAX_BOTS, Bots.MaxBehaviorBots, points.length); //Bots.MaxBehaviorBots
         const ids = [];
