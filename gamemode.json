@@ -41,6 +41,36 @@
           "DisplayName": "Сразу 20 зомби",
           "Default": false,
           "Order": 5
+          },
+          {
+          "Name": "FriendlyFire",
+          "DisplayName": "(InDev) Разрешить урон по участникам",
+          "Default": true,
+          "Order": 6
+          },
+          {
+          "Name": "OboronaMode",
+          "DisplayName": "(InDev) Режим обороны",
+          "Default": false,
+          "Order": 7
+          },
+          {
+          "Name": "RespawnShield",
+          "DisplayName": "(InDev) Неуязвимость 3 сек при респавне",
+          "Default": true,
+          "Order": 8
+          },
+          {
+          "Name": "MapRotation20Waves",
+          "DisplayName": "(InDev) Смена карт каждые 20 волн",
+          "Default": true,
+          "Order": 9
+          },
+          {
+          "Name": "RandomParam",
+          "DisplayName": "(InDev) Параметр пока не придуман"
+          "Default": false,
+          "Order": 10
           }
       ]
     }
