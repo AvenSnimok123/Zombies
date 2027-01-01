@@ -43,7 +43,7 @@ if (Room.IsHost !== false) {
     zspawnview.Color = new Color(0, 1, 0);
     zspawnview.Area = AreaService.Get('21');
     zspawnview.Tags = ['zombie-spawn'];
-    zspawnview.Enable = true;
+    zspawnview.Enable = GameMode.Parameters.GetBool("AreaView");
     // устаревший удалённый параметр режима обороны, удалю в будущем
     /* if (GameMode.Parameters.GetBool("OboronaMode")) {
         Inventory.GetContext().Build = false;
@@ -63,7 +63,7 @@ Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
 else startWaves();
 
-function startVote() {
+/* function startVote() {
 	const variants = [
 		new vote_types.SameVariant(),                 // то же, что сейчас
 		new vote_types.OnlyUniqueVariants(true, false) // без повторов карт
@@ -74,7 +74,11 @@ function startVote() {
     NewGameVote.OnResult.Add(function (vote) {
 	if (vote.Result === null) return; // победил «пропустить»
 	NewGame.RestartGame(vote.Result);
-});
+}); */
+
+function restartMap() {
+        NewGame.RestartGame(new vote_types.SameVariant());
+        }
 
 function startWaves() {
     const timers = Timers.GetContext();
@@ -129,16 +133,14 @@ function startWaves() {
         // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
         show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
-        if (number >= 21) {
-            if (GameMode.Parameters.GetBool("Always20") === false) {
-                if (Room.isHost) {
-                    show("Перевыбор карты");
-                    startVote();
-                   }
-                }
-            }
         if (GameMode.Parameters.GetBool("Always20")) {
             show('НОВАЯ ВОЛНА! 20 ЗОМБИ');
+            }
+        if (number >= 21) {
+            if (GameMode.Parameters.GetBool("Always20") === false) {
+                number = 1;
+                restartMap();
+                }
             }
     }
     function startFirst() {
