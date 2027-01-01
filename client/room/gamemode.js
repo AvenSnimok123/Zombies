@@ -23,11 +23,17 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().MainInfinity.Value = inf;
     Inventory.GetContext().SecondaryInfinity.Value = inf;
     Inventory.GetContext().ExplosiveInfinity.Value = inf;
+    Inventory.GetContext().Build.Value = false;
+    Inventory.GetContext().BuildInfinity.Value = false;
     Damage.GetContext().FriendlyFire.Value = true
+    Spawns.GetContext().RespawnTime.Value = 2;
+    BreackGraph.PlayerBlockBoost = GameMode.Parameters.GetBool("StrongBlocks");
+    BreackGraph.OnlyPlayersBlocksDmg = GameMode.Parameters.GetBool("StrongMapBlocks");
     Teams.Add('Survivors', 'УЧАСТНИКИ', new Color(0, 0, 0, 0));
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
     const teamblocks = Teams.Get('Survivors');
     teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
+    Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
@@ -71,12 +77,12 @@ function startWaves() {
             return;
         }
         const number = waveState().number + 1;
-        const count = Math.min(2 + number * 2, MAX_BOTS, 40, points.length); //Bots.MaxBehaviorBots
+        const count = Math.min(2 + number * 2, MAX_BOTS, Bots.MaxBehaviorBots, points.length); //Bots.MaxBehaviorBots
         const ids = [];
         for (let i = 0; i < count; i++) {
             const bot = Bots.CreateHuman({ Position: points[i] });
             if (!bot) break;
-            if (!Bots.SetBehavior(bot, i % 3 === 1 ? knife : zombie)) {
+            if (!Bots.SetBehavior(bot, i % 2 === 1 ? knife : zombie)) {
                 bot.Destroy();
                 break;
             }
