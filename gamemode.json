@@ -4,7 +4,7 @@
   "Description": "Зомби-боты идут к вам. Режим от Рядового СССР",
   "StartClientVersion": 806,
   "MapFilter": {
-    "IsBlank": false
+    "IsBlank": true
   },
   "MapLists": [
       {
@@ -17,14 +17,26 @@
           {
           "Name": "InfinityWeapon",
           "DisplayName": "Бесконечное оружие",
-          "Default": false,
+          "Default": true,
           "Order": 1
           },
           {
           "Name": "PlayerBlocks",
           "DisplayName": "Разрешить строить",
-          "Default": false,
+          "Default": true,
           "Order": 2
+          },
+          {
+          "Name": "StrongBlocks",
+          "DisplayName": "Усилить блоки игрока",
+          "Default": false,
+          "Order": 3
+          },
+          {
+          "Name": "StrongMapBlocks",
+          "DisplayName": "Блоки карты непробиваемы",
+          "Default": false,
+          "Order": 4
           }
       ]
     }
