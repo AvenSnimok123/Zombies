@@ -40,7 +40,7 @@ if (Room.IsHost !== false) {
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
     player.Spawns.Spawn();
-    Room.PopUp(text: "Test");
+    Room.PopUp("Test");
     });
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
