@@ -13,8 +13,8 @@ function show(text) {
     if (Room.IsHost !== false && hint.Value !== text) hint.Value = text;
 }
 
-Room.PopupsEnable = true;
-Room.PopUp(text: "Test");
+room.PopUpsEnable = true;
+room.PopUp(text: "Test");
 
 const supported = typeof Room.IsHost === 'boolean' &&
     typeof Bots.CreateBehaviorData === 'function' && typeof Bots.SetBehavior === 'function' &&
