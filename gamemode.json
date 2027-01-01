@@ -68,7 +68,7 @@
           },
           {
           "Name": "RandomParam",
-          "DisplayName": "(InDev) Параметр пока не придуман"
+          "DisplayName": "(InDev) Параметр пока не придуман",
           "Default": false,
           "Order": 10
           }
