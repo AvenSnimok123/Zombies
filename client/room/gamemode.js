@@ -36,8 +36,8 @@ if (Room.IsHost !== false) {
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
     const teamblocks = Teams.Get('Survivors');
     teamblocks.Build.BlocksSet.Value = BuildBlocksSet.Red;
-    teamblocks.SkinType.Value = 3;,
-    teamblocks.MaxHp.Value = 150;
+    //teamblocks.SkinType.Value = 3;,
+    //teamblocks.MaxHp.Value = 150;
     Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     // подсветка спавнов зомби
