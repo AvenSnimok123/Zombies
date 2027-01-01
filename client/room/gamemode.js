@@ -26,9 +26,9 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().Build.Value = false;
     Inventory.GetContext().BuildInfinity.Value = false;
     Damage.GetContext().FriendlyFire.Value = true
-    Spawns.GetContext().RespawnTime.Value = 2;
+    Spawns.GetContext().RespawnTime.Value = 1;
     BreackGraph.PlayerBlockBoost = GameMode.Parameters.GetBool("StrongBlocks");
-    BreackGraph.OnlyPlayersBlocksDmg = GameMode.Parameters.GetBool("StrongMapBlocks");
+    BreackGraph.OnlyPlayerBlocksDmg = GameMode.Parameters.GetBool("StrongMapBlocks");
     Teams.Add('Survivors', 'УЧАСТНИКИ', new Color(0, 0, 0, 0));
     Teams.Get('Survivors').Spawns.SpawnPointsGroups.Add(1);
     const teamblocks = Teams.Get('Survivors');
