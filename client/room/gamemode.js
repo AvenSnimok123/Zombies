@@ -1,14 +1,14 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
-room.PopupsEnable = true;
+
 
 const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, PopUp } = room;
+room.PopupsEnable = true;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
-
 
 function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
