@@ -38,7 +38,9 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
-Teams.OnPlayerChangeTeam.Add(player => { if (player.Team) player.Spawns.Spawn(); });
+Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
+    player.Spawns.Spawn();
+    });
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
 else startWaves();
