@@ -36,12 +36,13 @@ if (Room.IsHost !== false) {
     Inventory.GetContext().Build.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     Inventory.GetContext().BuildInfinity.Value = GameMode.Parameters.GetBool("PlayerBlocks");
     // попытался сделать подсветку спавна зомби
-    /* const zspawnview = AreaViewService.GetContext().Get('RedTarget');
+    const zspawnview = AreaViewService.GetContext().Get('RedTarget');
     zspawnview.Color = new Color(0, 0, 1);
     zspawnview.Area = AreaService.Get('21');
     zspawnview.Tags = ['zombie-spawn'];
-    zspawnview.Enable = true; */
-    if (GameMode.Parameters.GetBool("OboronaMode")) {
+    zspawnview.Enable = true;
+    // устаревший удалённый параметр режима обороны
+    /* if (GameMode.Parameters.GetBool("OboronaMode")) {
         // режим обороны, только нож, блоки карты ослаблены
         Inventory.GetContext().Build = false;
         Inventory.GetContext().Secondary = false;
@@ -49,7 +50,7 @@ if (Room.IsHost !== false) {
         Inventory.GetContext().Explosive = false;
         Inventory.GetContext().Melee = true;
         BreackGraph.OnlyPlayerBlocksDmg = false;
-        }
+        } */
 }
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
