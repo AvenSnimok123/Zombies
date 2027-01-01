@@ -129,6 +129,14 @@ function startWaves() {
         // Номер волны и ID её зомби нужны и следующему хозяину.
         state.Value = JSON.stringify({ number, ids });
         show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
+        if (number >= 21) {
+            if (GameMode.Parameters.GetBool("Always20") === false) {
+                if (Room.isHost) {
+                    show("Перевыбор карты");
+                    startVote();
+                   }
+                }
+            }
         if (GameMode.Parameters.GetBool("Always20")) {
             show('НОВАЯ ВОЛНА! 20 ЗОМБИ');
             }
@@ -141,7 +149,6 @@ function startWaves() {
         if (!points.length) readMap();
         if (!points.length) {
             if (reportMissing) show('КАРТА НЕ ПОДХОДИТ!');
-            startVote();
             return;
         }
         if (!state.Value) {
