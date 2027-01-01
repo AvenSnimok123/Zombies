@@ -7,7 +7,7 @@ const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
 const RECHECK = 15; // Сверяем состояние текущей волны.
 const hint = Ui.GetContext().Hint;
-room.PopupsEnable = true;
+Room.PopupsEnable = true;
 
 function show(text) {
     // До появления IsHost запись подсказки тоже доступна только хозяину.
