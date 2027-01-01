@@ -7,7 +7,7 @@
   "MapLists": [
       {
       "MapListId": 30459,
-      "Name": "Оф. карта режима"
+      "Name": "Спец. карты ZS"
       }
   ],
   "Parameters": {
@@ -44,20 +44,20 @@
           },
           {
           "Name": "FriendlyFire",
-          "DisplayName": "(InDev) Разрешить урон по участникам",
+          "DisplayName": "Разрешить урон друг другу",
           "Default": true,
           "Order": 6
           },
           {
           "Name": "OboronaMode",
-          "DisplayName": "(InDev) Режим обороны",
+          "DisplayName": "Режим обороны (только нож)",
           "Default": false,
           "Order": 7
           },
           {
           "Name": "RespawnShield",
           "DisplayName": "(InDev) Неуязвимость 3 сек при респавне",
-          "Default": true,
+          "Default": false,
           "Order": 8
           },
           {
@@ -65,12 +65,6 @@
           "DisplayName": "(InDev) Смена карт каждые 20 волн",
           "Default": true,
           "Order": 9
-          },
-          {
-          "Name": "RandomParam",
-          "DisplayName": "(InDev) Параметр пока не придуман",
-          "Default": false,
-          "Order": 10
           }
       ]
     }
