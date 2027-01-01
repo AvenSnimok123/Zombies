@@ -99,7 +99,7 @@ function startWaves() {
         state.Value = JSON.stringify({ number, ids });
         show('НОВАЯ ВОЛНА ' + number + '! ' + ids.length + ' ЗОМБИ');
         if (GameMode.Parameters.GetBool("Always20")) {
-            show('ВЕЧНАЯ ВОЛНА! ВСЕГДА 20 ЗОМБИ');
+            show('НОВАЯ ВОЛНА! 20 ЗОМБИ');
             }
     }
     function startFirst() {
