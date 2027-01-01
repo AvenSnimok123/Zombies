@@ -37,22 +37,10 @@
           "Order": 4
           },
           {
-          "Name": "WaveCount",
-          "DisplayName": "(InDev) Считать волны зомби",
+          "Name": "Always20",
+          "DisplayName": "Сразу 20 зомби",
           "Default": false,
           "Order": 5
-          },
-          {
-          "Name": "Always20",
-          "DisplayName": "(InDev) Сразу 20 зомби",
-          "Default": false,
-          "Order": 6
-          },
-          {
-          "Name": "AlwaysKnife",
-          "DisplayName": "(InDev) Все зомби с ножами",
-          "Default": false,
-          "Order": 7
           }
       ]
     }
