@@ -1,8 +1,7 @@
 import { Color, Vector3 } from 'pixel_combats/basic';
 import * as room from 'pixel_combats/room';
 
-const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet, PopUp } = room;
-Room.PopupsEnable = true;
+const { AreaService, Bots, BotBehavior, Inventory, Map, Players, Properties, Room, Spawns, Teams, Timers, Ui, BreackGraph, Damage, GameMode, BuildBlocksSet} = room;
 const SPAWN_TAG = 'zombie-spawn';
 const MAX_BOTS = 20;
 const PAUSE = 4; // Погибшие занимают места до удаления.
@@ -40,7 +39,7 @@ if (Room.IsHost !== false) {
 Teams.OnRequestJoinTeam.Add((player, team) => { if (team.IsActive) team.Add(player); });
 Teams.OnPlayerChangeTeam.Add(player => { if (player.Team)
     player.Spawns.Spawn();
-    player.PopUp('Добро пожаловать\nРежим в разработке');
+    //player.PopUp('Добро пожаловать\nРежим в разработке');
     });
 
 if (!supported) show('ВЕРСИЯ НЕ ПОДДЕРЖИВАЕТСЯ');
@@ -80,7 +79,11 @@ function startWaves() {
             if (Bots.Alive.length === 0 && !next.IsStarted) next.Restart(PAUSE);
             return;
         }
-        const number = waveState().number + 1;
+        if (GameMode.Parameters.GetBool("Always20")) {
+            const number = 20;
+            } else {
+            const number = waveState().number + 1;
+            }
         const count = Math.min(2 + number * 2, MAX_BOTS, Bots.MaxBehaviorBots, points.length); //Bots.MaxBehaviorBots
         const ids = [];
         for (let i = 0; i < count; i++) {
