@@ -60,6 +60,12 @@
           "Default": false,
           "Order": 8
           }
+          {
+          "Name": "AreaView",
+          "DisplayName": "Подсветить спавны зомби",
+          "Default": true,
+          "Order": 9
+          }
       ]
     }
 }
